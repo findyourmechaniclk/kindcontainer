@@ -41,6 +41,11 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.gradle/caches
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
       - name: Build with Gradle
         env:
           CONTAINER_FILTER: ${{ matrix.version }}
